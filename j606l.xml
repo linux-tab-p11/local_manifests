@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Lenovo Tab P11 LTE (TB-J606L) for LineageOS 24 on the mainline kernel.
+  Copy into .repo/local_manifests/ of a lineage-24.0 checkout, then repo sync.
+  The linux-tab-p11 repositories are private for now: repo needs an SSH key
+  with read access to them.
+-->
+<manifest>
+  <remote name="tabp11" fetch="ssh://git@github.com/linux-tab-p11" />
+  <remote name="linux-msm" fetch="https://github.com/linux-msm" />
+
+  <project name="android_device_lenovo_j606l" path="device/lenovo/j606l" remote="tabp11" revision="lineage-24.0" />
+  <project name="android_vendor_lenovo_j606l" path="vendor/lenovo/j606l" remote="tabp11" revision="lineage-24.0" />
+  <!-- Same tree and branch as the Linux kernel; clone-depth keeps the checkout small -->
+  <project name="linux-sm6115" path="kernel/lenovo/sm6115" remote="tabp11" revision="j606l" clone-depth="1" />
+
+  <!-- Qualcomm userspace for the DSPs (QRTR, protection domains, TFTP, remote FS) -->
+  <project name="qrtr" path="external/linux-msm/qrtr" remote="linux-msm" revision="master" />
+  <project name="pd-mapper" path="external/linux-msm/pd-mapper" remote="linux-msm" revision="master" />
+  <project name="tqftpserv" path="external/linux-msm/tqftpserv" remote="linux-msm" revision="master" />
+  <project name="rmtfs" path="external/linux-msm/rmtfs" remote="linux-msm" revision="master" />
+</manifest>
