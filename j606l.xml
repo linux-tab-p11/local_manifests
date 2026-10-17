@@ -16,7 +16,6 @@
 
   <!-- Qualcomm userspace for the DSPs (QRTR, protection domains, TFTP, remote FS) -->
   <project name="qrtr" path="external/linux-msm/qrtr" remote="linux-msm" revision="master" />
-  <project name="pd-mapper" path="external/linux-msm/pd-mapper" remote="linux-msm" revision="master" />
   <project name="tqftpserv" path="external/linux-msm/tqftpserv" remote="linux-msm" revision="master" />
   <project name="rmtfs" path="external/linux-msm/rmtfs" remote="linux-msm" revision="master" />
 </manifest>
