@@ -8,16 +8,24 @@
 <manifest>
   <remote name="tabp11" fetch="ssh://git@github.com/linux-tab-p11" />
   <remote name="linux-msm" fetch="https://github.com/linux-msm" />
-  <remote name="freedesktop" fetch="https://gitlab.freedesktop.org" />
 
   <project name="android_device_lenovo_j606l" path="device/lenovo/j606l" remote="tabp11" revision="lineage-24.0" />
   <project name="android_vendor_lenovo_j606l" path="vendor/lenovo/j606l" remote="tabp11" revision="lineage-24.0" />
   <!-- Same tree and branch as the Linux kernel; clone-depth keeps the checkout small -->
   <project name="linux-sm6115" path="kernel/lenovo/sm6115" remote="tabp11" revision="j606l" clone-depth="1" />
 
-  <!-- Upstream Mesa (freedreno, turnip): external/mesa is the path the build
+  <!-- Mesa (freedreno, turnip): mesa-26.2.5 with the software multiview of
+       26.3 and our fixes (branch j606l). external/mesa is the path the build
        allows for its android/Android.mk; the AOSP external/mesa3d stays -->
-  <project name="mesa/mesa" path="external/mesa" remote="freedesktop" revision="refs/tags/mesa-26.2.5" clone-depth="1" />
+  <project name="mesa" path="external/mesa" remote="tabp11" revision="j606l" clone-depth="1" />
+
+  <!-- LineageOS projects with our fixes (branch lineage-24.0 of the forks):
+       the reference audio HAL (hardware/interfaces) and the V4L2 Codec2 HAL
+       for Venus (external/v4l2_codec2) -->
+  <remove-project name="LineageOS/android_hardware_interfaces" />
+  <project name="android_hardware_interfaces" path="hardware/interfaces" remote="tabp11" revision="lineage-24.0" groups="pdk,sysui-studio" />
+  <remove-project name="LineageOS/android_external_v4l2_codec2" />
+  <project name="android_external_v4l2_codec2" path="external/v4l2_codec2" remote="tabp11" revision="lineage-24.0" groups="pdk" />
 
   <!-- Qualcomm userspace for the DSPs (QRTR, protection domains, TFTP, remote FS) -->
   <project name="qrtr" path="external/linux-msm/qrtr" remote="linux-msm" revision="master" />
