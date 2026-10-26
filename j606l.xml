@@ -20,10 +20,13 @@
   <project name="mesa" path="external/mesa" remote="tabp11" revision="j606l" clone-depth="1" />
 
   <!-- LineageOS projects with our fixes (branch lineage-24.0 of the forks):
-       the reference audio HAL (hardware/interfaces) and the V4L2 Codec2 HAL
-       for Venus (external/v4l2_codec2) -->
+       the reference audio HAL (hardware/interfaces), the V4L2 Codec2 HAL
+       for Venus (external/v4l2_codec2) and LineageOS' HALs
+       (hardware/lineage/interfaces: charging control on charge_behaviour) -->
   <remove-project name="LineageOS/android_hardware_interfaces" />
   <project name="android_hardware_interfaces" path="hardware/interfaces" remote="tabp11" revision="lineage-24.0" groups="pdk,sysui-studio" />
+  <remove-project name="LineageOS/android_hardware_lineage_interfaces" />
+  <project name="android_hardware_lineage_interfaces" path="hardware/lineage/interfaces" remote="tabp11" revision="lineage-24.0" />
   <remove-project name="LineageOS/android_external_v4l2_codec2" />
   <project name="android_external_v4l2_codec2" path="external/v4l2_codec2" remote="tabp11" revision="lineage-24.0" groups="pdk" />
 
