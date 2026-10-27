@@ -19,11 +19,11 @@
        allows for its android/Android.mk; the AOSP external/mesa3d stays -->
   <project name="mesa" path="external/mesa" remote="tabp11" revision="j606l" clone-depth="1" />
 
-  <!-- libcamera for the cameras (simple pipeline, software ISP): v0.7.1 with our
+  <!-- libcamera for the cameras (camss pipeline, OPE hardware ISP): with our
        software ISP work (branch j606l, also used on Linux) plus the Android
-       build and the RGB to YUV/JPEG conversion of its camera3 HAL (branch
-       android). Its own path: the AOSP external/libcamera stays -->
-  <project name="libcamera" path="external/libcamera-j606l" remote="tabp11" revision="android" clone-depth="1" />
+       build with the camss pipeline (OPE) and the fixes of its camera3 HAL (branch
+       android-ope). Its own path: the AOSP external/libcamera stays -->
+  <project name="libcamera" path="external/libcamera-j606l" remote="tabp11" revision="android-ope" clone-depth="1" />
 
   <!-- LineageOS projects with our fixes (branch lineage-24.0 of the forks):
        the reference audio HAL (hardware/interfaces), the V4L2 Codec2 HAL
