@@ -36,6 +36,11 @@
   <remove-project name="LineageOS/android_external_v4l2_codec2" />
   <project name="android_external_v4l2_codec2" path="external/v4l2_codec2" remote="tabp11" revision="lineage-24.0" groups="pdk" />
 
+  <!-- AOSP's drm_hwcomposer (LineageOS takes it from AOSP as is) with our
+       fix to the composition planner, branch lineage-24.0 of the fork -->
+  <remove-project name="platform/external/drm_hwcomposer" />
+  <project name="android_external_drm_hwcomposer" path="external/drm_hwcomposer" remote="tabp11" revision="lineage-24.0" groups="drm_hwcomposer,pdk-fs" />
+
   <!-- Qualcomm userspace for the DSPs (QRTR, protection domains, TFTP, remote FS) -->
   <project name="qrtr" path="external/linux-msm/qrtr" remote="linux-msm" revision="master" />
   <project name="tqftpserv" path="external/linux-msm/tqftpserv" remote="linux-msm" revision="master" />
