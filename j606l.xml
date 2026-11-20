@@ -14,9 +14,9 @@
   <!-- Same tree and branch as the Linux kernel; clone-depth keeps the checkout small -->
   <project name="linux-sm6115" path="kernel/lenovo/sm6115" remote="tabp11" revision="j606l" clone-depth="1" />
 
-  <!-- Mesa (freedreno, turnip): mesa-26.2.5 with the software multiview of
-       26.3 and our fixes (branch j606l). external/mesa is the path the build
-       allows for its android/Android.mk; the AOSP external/mesa3d stays -->
+  <!-- Mesa (freedreno, turnip): mesa-26.3.1 with our fixes (branch j606l).
+       external/mesa is the path the build allows for its android/Android.mk;
+       the AOSP external/mesa3d stays -->
   <project name="mesa" path="external/mesa" remote="tabp11" revision="j606l" clone-depth="1" />
 
   <!-- libcamera for the cameras (camss pipeline, OPE hardware ISP): with our
