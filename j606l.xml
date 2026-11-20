@@ -19,10 +19,11 @@
        the AOSP external/mesa3d stays -->
   <project name="mesa" path="external/mesa" remote="tabp11" revision="j606l" clone-depth="1" />
 
-  <!-- libcamera for the cameras (camss pipeline, OPE hardware ISP): with our
-       software ISP work (branch j606l, also used on Linux) plus the Android
-       build with the camss pipeline (OPE) and the fixes of its camera3 HAL (branch
-       android-ope). Its own path: the AOSP external/libcamera stays -->
+  <!-- libcamera for the cameras (camss pipeline, OPE hardware ISP): the
+       camss_pipeline_v3 series of Hans de Goede with our ISP, IPA and camera3
+       HAL work and the Android build (branch android-ope; the version on
+       camss_pipeline_v2.1 is in android-ope-v2.1). Its own path: the AOSP
+       external/libcamera stays -->
   <project name="libcamera" path="external/libcamera-j606l" remote="tabp11" revision="android-ope" clone-depth="1" />
 
   <!-- LineageOS projects with our fixes (branch lineage-24.0 of the forks):
