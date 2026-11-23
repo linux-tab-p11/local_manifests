@@ -37,6 +37,17 @@
   <remove-project name="LineageOS/android_external_v4l2_codec2" />
   <project name="android_external_v4l2_codec2" path="external/v4l2_codec2" remote="tabp11" revision="lineage-24.0" groups="pdk" />
 
+  <!-- Desktop mode with the keyboard cover: WM Shell (frameworks/base) leaves
+       the desk when its last window closes or minimizes, Launcher3 animates
+       closing apps to the taskbar and keeps taskbar all apps above it,
+       DocumentsUI opens one Files window (branch lineage-24.0 of the forks) -->
+  <remove-project name="LineageOS/android_frameworks_base" />
+  <project name="android_frameworks_base" path="frameworks/base" remote="tabp11" revision="lineage-24.0" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+  <remove-project name="LineageOS/android_packages_apps_Launcher3" />
+  <project name="android_packages_apps_Launcher3" path="packages/apps/Launcher3" remote="tabp11" revision="lineage-24.0" groups="pdk-fs,sysui-studio,pdk-cw-tvc" />
+  <remove-project name="LineageOS/android_packages_apps_DocumentsUI" />
+  <project name="android_packages_apps_DocumentsUI" path="packages/apps/DocumentsUI" remote="tabp11" revision="lineage-24.0" groups="pdk-cw-fs,pdk-fs" />
+
   <!-- AOSP's drm_hwcomposer (LineageOS takes it from AOSP as is) with our
        fix to the composition planner, branch lineage-24.0 of the fork -->
   <remove-project name="platform/external/drm_hwcomposer" />
