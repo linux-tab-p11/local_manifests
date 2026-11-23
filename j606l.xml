@@ -26,32 +26,35 @@
        external/libcamera stays -->
   <project name="libcamera" path="external/libcamera-j606l" remote="tabp11" revision="android-ope" clone-depth="1" />
 
-  <!-- LineageOS projects with our fixes (branch lineage-24.0 of the forks):
+  <!-- LineageOS projects with our fixes (branch lineage-24.0-j606l of the
+       forks, on top of their lineage-24.0, a copy of LineageOS):
        the reference audio HAL (hardware/interfaces), the V4L2 Codec2 HAL
        for Venus (external/v4l2_codec2) and LineageOS' HALs
        (hardware/lineage/interfaces: charging control on charge_behaviour) -->
   <remove-project name="LineageOS/android_hardware_interfaces" />
-  <project name="android_hardware_interfaces" path="hardware/interfaces" remote="tabp11" revision="lineage-24.0" groups="pdk,sysui-studio" />
+  <project name="android_hardware_interfaces" path="hardware/interfaces" remote="tabp11" revision="lineage-24.0-j606l" groups="pdk,sysui-studio" />
   <remove-project name="LineageOS/android_hardware_lineage_interfaces" />
-  <project name="android_hardware_lineage_interfaces" path="hardware/lineage/interfaces" remote="tabp11" revision="lineage-24.0" />
+  <project name="android_hardware_lineage_interfaces" path="hardware/lineage/interfaces" remote="tabp11" revision="lineage-24.0-j606l" />
   <remove-project name="LineageOS/android_external_v4l2_codec2" />
-  <project name="android_external_v4l2_codec2" path="external/v4l2_codec2" remote="tabp11" revision="lineage-24.0" groups="pdk" />
+  <project name="android_external_v4l2_codec2" path="external/v4l2_codec2" remote="tabp11" revision="lineage-24.0-j606l" groups="pdk" />
 
   <!-- Desktop mode with the keyboard cover: WM Shell (frameworks/base) leaves
        the desk when its last window closes or minimizes, Launcher3 animates
        closing apps to the taskbar and keeps taskbar all apps above it,
-       DocumentsUI opens one Files window (branch lineage-24.0 of the forks) -->
+       DocumentsUI opens one Files window (branch lineage-24.0-j606l of the
+       forks) -->
   <remove-project name="LineageOS/android_frameworks_base" />
-  <project name="android_frameworks_base" path="frameworks/base" remote="tabp11" revision="lineage-24.0" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+  <project name="android_frameworks_base" path="frameworks/base" remote="tabp11" revision="lineage-24.0-j606l" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
   <remove-project name="LineageOS/android_packages_apps_Launcher3" />
-  <project name="android_packages_apps_Launcher3" path="packages/apps/Launcher3" remote="tabp11" revision="lineage-24.0" groups="pdk-fs,sysui-studio,pdk-cw-tvc" />
+  <project name="android_packages_apps_Launcher3" path="packages/apps/Launcher3" remote="tabp11" revision="lineage-24.0-j606l" groups="pdk-fs,sysui-studio,pdk-cw-tvc" />
   <remove-project name="LineageOS/android_packages_apps_DocumentsUI" />
-  <project name="android_packages_apps_DocumentsUI" path="packages/apps/DocumentsUI" remote="tabp11" revision="lineage-24.0" groups="pdk-cw-fs,pdk-fs" />
+  <project name="android_packages_apps_DocumentsUI" path="packages/apps/DocumentsUI" remote="tabp11" revision="lineage-24.0-j606l" groups="pdk-cw-fs,pdk-fs" />
 
   <!-- AOSP's drm_hwcomposer (LineageOS takes it from AOSP as is) with our
-       fix to the composition planner, branch lineage-24.0 of the fork -->
+       fix to the composition planner, branch lineage-24.0-j606l of the fork
+       (lineage-24.0 is the AOSP snapshot it is based on) -->
   <remove-project name="platform/external/drm_hwcomposer" />
-  <project name="android_external_drm_hwcomposer" path="external/drm_hwcomposer" remote="tabp11" revision="lineage-24.0" groups="drm_hwcomposer,pdk-fs" />
+  <project name="android_external_drm_hwcomposer" path="external/drm_hwcomposer" remote="tabp11" revision="lineage-24.0-j606l" groups="drm_hwcomposer,pdk-fs" />
 
   <!-- Qualcomm userspace for the DSPs (QRTR, protection domains, TFTP, remote FS) -->
   <project name="qrtr" path="external/linux-msm/qrtr" remote="linux-msm" revision="master" />
