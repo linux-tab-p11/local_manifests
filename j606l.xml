@@ -50,6 +50,13 @@
   <remove-project name="LineageOS/android_packages_apps_DocumentsUI" />
   <project name="android_packages_apps_DocumentsUI" path="packages/apps/DocumentsUI" remote="tabp11" revision="lineage-24.0-j606l" groups="pdk-cw-fs,pdk-fs" />
 
+  <!-- Linux containers (linuxcontainerd in the device tree): system/sepolicy
+       exempts the domains with linux_container_domain from the rules on
+       mounting, on executing non-system files and on dac_override (branch
+       lineage-24.0-j606l of the fork) -->
+  <remove-project name="LineageOS/android_system_sepolicy" />
+  <project name="android_system_sepolicy" path="system/sepolicy" remote="tabp11" revision="lineage-24.0-j606l" groups="pdk" />
+
   <!-- AOSP's drm_hwcomposer (LineageOS takes it from AOSP as is) with our
        fix to the composition planner, branch lineage-24.0-j606l of the fork
        (lineage-24.0 is the AOSP snapshot it is based on) -->
