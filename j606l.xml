@@ -7,6 +7,7 @@
 -->
 <manifest>
   <remote name="tabp11" fetch="ssh://git@github.com/linux-tab-p11" />
+  <remote name="linuxcontainer" fetch="ssh://git@github.com/linuxcontainer-android" />
   <remote name="linux-msm" fetch="https://github.com/linux-msm" />
 
   <project name="android_device_lenovo_j606l" path="device/lenovo/j606l" remote="tabp11" revision="lineage-24.0" />
@@ -50,12 +51,15 @@
   <remove-project name="LineageOS/android_packages_apps_DocumentsUI" />
   <project name="android_packages_apps_DocumentsUI" path="packages/apps/DocumentsUI" remote="tabp11" revision="lineage-24.0-j606l" groups="pdk-cw-fs,pdk-fs" />
 
-  <!-- Linux containers (linuxcontainerd in the device tree): system/sepolicy
-       exempts the domains with linux_container_domain from the rules on
-       mounting, on executing non-system files and on dac_override (branch
-       lineage-24.0-j606l of the fork) -->
+  <!-- Linux Container Framework (vendor/linuxcontainer, for any device; the
+       device tree inherits it): system/sepolicy exempts the domains with
+       linux_container_domain from the rules on mounting, on executing
+       non-system files and on dac_override, and lets them set file
+       capabilities in their own user namespace (branch
+       lineage-24.0-linuxcontainer of the fork) -->
+  <project name="android_vendor_linuxcontainer" path="vendor/linuxcontainer" remote="linuxcontainer" revision="lineage-24.0" />
   <remove-project name="LineageOS/android_system_sepolicy" />
-  <project name="android_system_sepolicy" path="system/sepolicy" remote="tabp11" revision="lineage-24.0-j606l" groups="pdk" />
+  <project name="android_system_sepolicy" path="system/sepolicy" remote="linuxcontainer" revision="lineage-24.0-linuxcontainer" groups="pdk" />
 
   <!-- AOSP's drm_hwcomposer (LineageOS takes it from AOSP as is) with our
        fix to the composition planner, branch lineage-24.0-j606l of the fork
