@@ -14,6 +14,10 @@
   <project name="android_vendor_lenovo_j606l" path="vendor/lenovo/j606l" remote="tabp11" revision="lineage-24.0" />
   <!-- Same tree and branch as the Linux kernel; clone-depth keeps the checkout small -->
   <project name="linux-sm6115" path="kernel/lenovo/sm6115" remote="tabp11" revision="j606l" clone-depth="1" />
+  <!-- U-Boot for the recovery partition (device/lenovo/j606l/uboot): its menu
+       starts the LineageOS recovery, in the boot image, and Linux from the
+       microSD card -->
+  <project name="u-boot" path="bootable/u-boot" remote="tabp11" revision="j606l" clone-depth="1" />
 
   <!-- Mesa (freedreno, turnip): mesa-26.3.1 with our fixes (branch j606l).
        external/mesa is the path the build allows for its android/Android.mk;
