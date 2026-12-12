@@ -24,11 +24,18 @@ The build sets `lineage.updater.uri` to
 the Updater app reads the JSON of the latest release, and offers its package
 when it is newer than the running build.
 
-To make a release, from the top of the checkout, after a build signed with
-the release keys (`m bacon`):
+To make a release, from the top of the checkout, with the release keys in
+`vendor/lineage-priv/keys`: the build user and host take the neutral names
+of the build sandbox of AOSP, as in the version of the kernel, and the date
+of the build replaces `eng.<user>` in the fingerprint. `installclean` makes
+every partition write its `build.prop` again: an incremental build keeps
+the fingerprint of an earlier build in those whose properties did not change.
 
 ```
-DATE=20261211    # the date in the name of the update package
+DATE=$(date -u +%Y%m%d)    # the date in the name of the update package
+export BUILD_USERNAME=nobody BUILD_HOSTNAME=android-build BUILD_NUMBER=$DATE
+m installclean
+m bacon
 OUT=out/target/product/j606l
 repo manifest -r -o j606l-$DATE.xml
 .repo/local_manifests/updater-json.py $OUT/lineage-24.0-$DATE-UNOFFICIAL-j606l.zip \
