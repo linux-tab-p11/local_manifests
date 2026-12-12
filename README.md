@@ -17,12 +17,13 @@ date of the build, holds:
 | `lineage-24.0-<date>-UNOFFICIAL-j606l.zip` | the update package, for the Updater app or `adb sideload` |
 | `boot.img`, `dtbo.img`, `recovery.img`, `vbmeta.img`, `system.img`, `vendor.img` | the images of the first installation, with fastboot |
 | `j606l-<date>.xml` | the manifest of the build, every project at its revision |
-| `j606l.json` | what the Updater app reads |
 
-The build sets `lineage.updater.uri` to
-`https://github.com/linux-tab-p11/local_manifests/releases/latest/download/j606l.json`:
-the Updater app reads the JSON of the latest release, and offers its package
-when it is newer than the running build.
+`j606l.json`, in this branch, points the Updater app to the package of the
+latest release. The build sets `lineage.updater.uri` to
+`https://raw.githubusercontent.com/linux-tab-p11/local_manifests/lineage-24.0/j606l.json`,
+and the app offers the package when it is newer than the running build. The
+JSON cannot be a file of the release: GitHub serves those through a
+redirect, which the app does not follow when it reads the JSON.
 
 To make a release, from the top of the checkout, with the release keys in
 `vendor/lineage-priv/keys`: the build user and host take the neutral names
@@ -38,14 +39,17 @@ m installclean
 m bacon
 OUT=out/target/product/j606l
 repo manifest -r -o j606l-$DATE.xml
-.repo/local_manifests/updater-json.py $OUT/lineage-24.0-$DATE-UNOFFICIAL-j606l.zip \
-    24.0-$DATE > j606l.json
 gh release create 24.0-$DATE --repo linux-tab-p11/local_manifests \
     --title "LineageOS 24.0 $DATE" \
     $OUT/lineage-24.0-$DATE-UNOFFICIAL-j606l.zip \
     $OUT/{boot,dtbo,recovery,vbmeta,system,vendor}.img \
-    j606l-$DATE.xml j606l.json
+    j606l-$DATE.xml
+cd .repo/local_manifests
+./updater-json.py ../../$OUT/lineage-24.0-$DATE-UNOFFICIAL-j606l.zip 24.0-$DATE > j606l.json
+git add j606l.json
+git commit -m "Release 24.0-$DATE"
+git push origin HEAD:lineage-24.0
 ```
 
-A release with a broken build can be withdrawn by deleting it: the Updater
-then reads the JSON of the release before it.
+A release with a broken build is withdrawn by reverting the commit of its
+JSON, then deleting it.

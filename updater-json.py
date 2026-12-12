@@ -6,7 +6,7 @@
 
 The format is in packages/apps/Updater/README.md. The app takes the build
 whose type matches ro.lineage.releasetype and whose date is newer than the
-running one. The package goes into the same release as the JSON, whose
+running one. The package is a file of the release the tag names, whose
 download URL it gets.
 """
 
