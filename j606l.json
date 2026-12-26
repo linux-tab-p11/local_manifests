@@ -1,15 +1,15 @@
 [
   {
-    "datetime": 1797101598,
+    "datetime": 1798287213,
     "files": [
       {
-        "filename": "lineage-24.0-20261212-UNOFFICIAL-j606l.zip",
+        "filename": "lineage-24.0-20261226-UNOFFICIAL-j606l.zip",
         "os_patch_level": "2026-12-01",
         "os_sdk_level": 37,
-        "ota_property_files": "payload_metadata.bin:3609:66839,payload.bin:3609:913226117,payload_properties.txt:913229784:154,apex_info.pb:1784:1456,care_map.pb:3287:275,metadata:69:682,metadata.pb:819:917                       ",
-        "sha256": "c8161c5c8de05addaf8fec2867e5a645905d2f97f0ec32c8c8095f2233c51ba2",
-        "size": 913232778,
-        "url": "https://github.com/linux-tab-p11/local_manifests/releases/download/24.0-20261212_185315/lineage-24.0-20261212-UNOFFICIAL-j606l.zip"
+        "ota_property_files": "payload_metadata.bin:3609:66842,payload.bin:3609:913434997,payload_properties.txt:913438664:154,apex_info.pb:1784:1456,care_map.pb:3287:275,metadata:69:682,metadata.pb:819:917                       ",
+        "sha256": "56e9313bad10f4c0f371bec38e9cd897f04b6b604f87d6af7b01e1d43359781d",
+        "size": 913441658,
+        "url": "https://github.com/linux-tab-p11/local_manifests/releases/download/24.0-20261226_121323/lineage-24.0-20261226-UNOFFICIAL-j606l.zip"
       }
     ],
     "type": "unofficial",
