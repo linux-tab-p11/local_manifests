@@ -1,0 +1,18 @@
+[
+  {
+    "datetime": 1798478301,
+    "files": [
+      {
+        "filename": "lineage-24.0-20261228-UNOFFICIAL-j606l.zip",
+        "os_patch_level": "2026-12-01",
+        "os_sdk_level": 37,
+        "ota_property_files": "payload_metadata.bin:3609:66898,payload.bin:3609:913458674,payload_properties.txt:913462341:154,apex_info.pb:1784:1456,care_map.pb:3287:275,metadata:69:682,metadata.pb:819:917                       ",
+        "sha256": "2eecfc80e89fb4fc3e3ddee4b242e217d7025bcd48a5f12d9f12751b0dd5db8a",
+        "size": 913465335,
+        "url": "https://github.com/linux-tab-p11/local_manifests/releases/download/24.0-20261228_171817/lineage-24.0-20261228-UNOFFICIAL-j606l.zip"
+      }
+    ],
+    "type": "unofficial",
+    "version": "24.0"
+  }
+]
